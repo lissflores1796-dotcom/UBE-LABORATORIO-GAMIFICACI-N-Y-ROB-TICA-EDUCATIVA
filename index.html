@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ecosistema educativo de gamificación y robótica para 10.º año de EGB.">
+<title>RetoBot | Gamificación y Robótica Educativa</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--cyan:#06b6d4;--purple:#7c3aed;--green:#15803d;--amber:#b45309;--red:#b91c1c;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#14213d,#1d4ed8 70%,#0891b2);color:#fff;padding:25px max(20px,calc((100% - 1180px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff22;display:grid;place-items:center;font-size:27px}
+header h1{font-size:clamp(1.35rem,3vw,2rem);margin:0}header p{margin:5px 0 0;color:#dbeafe}
+main{max-width:1180px;margin:24px auto;padding:0 18px 50px}.layout{display:grid;grid-template-columns:270px 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #0f172a08}
+.sidebar{align-self:start;position:sticky;top:15px}.student{background:#eff6ff;border-radius:13px;padding:14px;margin-bottom:16px}
+.student small,.muted{color:var(--muted)}.student strong{display:block;font-size:1.05rem;margin-top:3px;overflow-wrap:anywhere}
+nav{display:grid;gap:7px}nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#334155;font-weight:650;cursor:pointer}nav button.active,nav button:hover{background:#eaf1ff;color:#1d4ed8}
+.progress-wrap{margin-top:18px}.progress-label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}.bar{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-top:7px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#06b6d4);width:0%;transition:width .3s}
+.content{min-width:0}.view{display:none}.view.active{display:block}.hero{background:linear-gradient(115deg,#eef4ff,#ecfeff);border:1px solid #dbeafe;border-radius:18px;padding:22px;margin-bottom:18px}.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;font-weight:800;color:#1d4ed8}.hero h2{font-size:1.65rem;margin:5px 0}.hero p{color:#475569;margin:0;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{padding:15px;border:1px solid var(--line);border-radius:14px;background:#fff}.stat strong{font-size:1.45rem;display:block}.stat span{font-size:.82rem;color:var(--muted)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.level{border:1px solid var(--line);border-radius:15px;padding:17px;background:#fff;display:flex;flex-direction:column;gap:9px}.level .symbol{font-size:1.8rem}.level h3{margin:0}.level p{margin:0;color:var(--muted);font-size:.9rem;flex:1}.tag{display:inline-flex;align-self:flex-start;padding:4px 9px;border-radius:30px;background:#eff6ff;color:#1d4ed8;font-size:.75rem;font-weight:750}.tag.lock{background:#f1f5f9;color:#64748b}.tag.done{background:#dcfce7;color:#166534}
+button.primary,.primary{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}.primary:hover{background:#1d4ed8}button.secondary{background:#eef2ff;color:#1e40af;border:1px solid #c7d2fe;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.section-title{margin:0 0 5px;font-size:1.35rem}.section-intro{color:var(--muted);margin:0 0 18px}
+.case{background:#f8fafc;border:1px solid var(--line);padding:16px;border-radius:14px;margin:14px 0}.case h3{margin:0 0 5px}.question{padding:16px 0;border-bottom:1px solid var(--line)}.question:last-child{border-bottom:0}.question h4{margin:0 0 10px}.options{display:grid;gap:8px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}.option:hover{border-color:#93c5fd;background:#f8fbff}.option input{margin-top:4px;accent-color:#2563eb}.feedback{margin-top:12px;padding:12px;border-radius:10px;font-size:.9rem}.feedback.good{background:#dcfce7;color:#14532d}.feedback.bad{background:#fff7ed;color:#9a3412}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{padding:12px 14px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:11px;font-size:.88rem}
+input[type=text]{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;margin:6px 0 14px}label.field{font-weight:700;font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:.9rem}th{color:#475569;background:#f8fafc}
+.report-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.score{font-size:2rem;font-weight:850;color:#1d4ed8}.competency{margin:12px 0}.competency .bar{height:8px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:25px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static}.stats{grid-template-columns:1fr 1fr}.levels{grid-template-columns:1fr}.sidebar nav{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff;font-size:11pt}header,.sidebar,.no-print,footer{display:none!important}main{max-width:none;margin:0;padding:0}.layout{display:block}.view{display:none!important}#reportView{display:block!important}.card,.hero{box-shadow:none;border:0;padding:0}.report-print{display:block!important}.report-head{border-bottom:2px solid #1d4ed8;padding-bottom:12px}.bar{border:1px solid #bbb}.bar span{background:#555!important}a{color:#000}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🤖</div><div><h1>RetoBot | Gamificación y Robótica Educativa</h1><p>Ecosistema de aprendizaje por retos · 10.º año de Educación General Básica</p></div></div>
+</header>
+<main>
+ <div class="layout">
+  <aside class="card sidebar">
+   <div class="student"><small>Perfil del estudiante</small><strong id="studentName">Invitado</strong><small id="studentGrade">10.º año de EGB</small></div>
+   <nav>
+    <button class="active" data-view="homeView">🏠 Inicio</button>
+    <button data-view="basicView">🧩 Nivel básico</button>
+    <button data-view="middleView">⚙️ Nivel medio</button>
+    <button data-view="advancedView">🚀 Nivel avanzado</button>
+    <button data-view="reportView">📊 Mi reporte</button>
+   </nav>
+   <div class="progress-wrap"><div class="progress-label"><span>Progreso general</span><b id="progressText">0%</b></div><div class="bar"><span id="progressBar"></span></div></div>
+   <div class="actions"><button class="secondary" style="width:100%" onclick="resetApp()">Reiniciar progreso</button></div>
+  </aside>
+  <section class="content">
+   <section class="view active" id="homeView">
+    <div class="hero"><div class="eyebrow">Aprender · experimentar · resolver</div><h2>¡Tu misión tecnológica comienza aquí!</h2><p>Explora conceptos de robótica, programa soluciones y supera desafíos inspirados en situaciones de tu entorno. Avanza desde los fundamentos hasta el diseño de una propuesta tecnológica.</p></div>
+    <div class="stats">
+     <div class="stat"><strong id="completedCount">0/3</strong><span>Rutas completadas</span></div>
+     <div class="stat"><strong id="pointsCount">0</strong><span>Puntos acumulados</span></div>
+     <div class="stat"><strong id="averageCount">—</strong><span>Promedio sobre 10</span></div>
+    </div>
+    <div class="card">
+     <h2 class="section-title">Tus rutas de aprendizaje</h2><p class="section-intro">Completa cada ruta para desbloquear el siguiente desafío. Se recomienda alcanzar al menos 6/10 para avanzar.</p>
+     <div class="levels">
+      <article class="level"><div class="symbol">🧩</div><span class="tag" id="basicTag">Disponible</span><h3>1. Exploradores</h3><p>Reconoce sensores, actuadores y componentes de un sistema robótico.</p><button class="primary" onclick="showView('basicView')">Ingresar al nivel</button></article>
+      <article class="level"><div class="symbol">⚙️</div><span class="tag lock" id="middleTag">Bloqueado</span><h3>2. Constructores</h3><p>Organiza instrucciones y resuelve una simulación de recorrido.</p><button class="primary" id="middleBtn" onclick="showView('middleView')" disabled>Ingresar al nivel</button></article>
+      <article class="level"><div class="symbol">🚀</div><span class="tag lock" id="advancedTag">Bloqueado</span><h3>3. Innovadores</h3><p>Diseña una solución tecnológica ante un problema de la comunidad.</p><button class="primary" id="advancedBtn" onclick="showView('advancedView')" disabled>Ingresar al nivel</button></article>
+     </div>
+    </div>
+    <div class="notice" style="margin-top:16px">Este prototipo guarda el avance en el navegador de este dispositivo. Para utilizarlo con varios estudiantes o desde diferentes equipos, será necesario incorporar una base de datos y un sistema de autenticación.</div>
+   </section>
+
+   <section class="view" id="basicView">
+    <div class="hero"><div class="eyebrow">Ruta 1 · Nivel básico</div><h2>Exploradores de la robótica</h2><p>Comprende cómo percibe y actúa un robot en su entorno.</p></div>
+    <div class="card">
+     <h3>Situación problema: el robot asistente</h3>
+     <div class="case">En tu institución se quiere construir un pequeño robot que avance por un pasillo y detecte objetos para evitar chocar. Antes de diseñarlo, debes identificar qué componentes necesita y qué función cumple cada uno.</div>
+     <form id="basicForm">
+      <div class="question"><h4>1. ¿Qué componente permite al robot detectar un objeto que está frente a él?</h4><div class="options">
+       <label class="option"><input type="radio" name="b1" value="a"> Un sensor de distancia.</label><label class="option"><input type="radio" name="b1" value="b"> Una rueda.</label><label class="option"><input type="radio" name="b1" value="c"> Una batería.</label></div></div>
+      <div class="question"><h4>2. ¿Qué función cumple un actuador en un robot?</h4><div class="options">
+       <label class="option"><input type="radio" name="b2" value="a"> Almacenar información escrita.</label><label class="option"><input type="radio" name="b2" value="b"> Ejecutar una acción, como mover un motor.</label><label class="option"><input type="radio" name="b2" value="c"> Mostrar únicamente imágenes.</label></div></div>
+      <div class="question"><h4>3. ¿Cuál es la función de la batería en un robot móvil?</h4><div class="options">
+       <label class="option"><input type="radio" name="b3" value="a"> Proporcionar energía eléctrica.</label><label class="option"><input type="radio" name="b3" value="b"> Detectar obstáculos.</label><label class="option"><input type="radio" name="b3" value="c"> Decidir la ruta sin programación.</label></div></div>
+      <div class="actions"><button class="primary" type="button" onclick="submitLevel('basic')">Enviar respuestas</button><button class="secondary" type="button" onclick="showView('homeView')">Volver al inicio</button></div>
+     </form><div id="basicResult"></div>
+    </div>
+   </section>
+
+   <section class="view" id="middleView">
+    <div class="hero"><div class="eyebrow">Ruta 2 · Nivel medio</div><h2>Constructores de soluciones</h2><p>Aplica secuencias lógicas para resolver un recorrido con obstáculos.</p></div>
+    <div class="card">
+     <h3>Simulación: robot mensajero</h3>
+     <div class="case">Un robot debe llevar un mensaje desde el punto de partida hasta la biblioteca. En el camino encuentra una caja que bloquea el paso. Debes seleccionar la secuencia de acciones más segura y lógica.</div>
+     <form id="middleForm">
+      <div class="question"><h4>1. ¿Qué debería hacer el robot al detectar un obstáculo delante?</h4><div class="options">
+       <label class="option"><input type="radio" name="m1" value="a"> Continuar avanzando con la misma velocidad.</label><label class="option"><input type="radio" name="m1" value="b"> Detenerse, evaluar el entorno y buscar una ruta alternativa.</label><label class="option"><input type="radio" name="m1" value="c"> Apagar todos sus sensores.</label></div></div>
+      <div class="question"><h4>2. ¿Qué representa una secuencia de instrucciones en programación?</h4><div class="options">
+       <label class="option"><input type="radio" name="m2" value="a"> Un conjunto de pasos ordenados para lograr una tarea.</label><label class="option"><input type="radio" name="m2" value="b"> Una lista de piezas sin relación.</label><label class="option"><input type="radio" name="m2" value="c"> Una imagen decorativa del robot.</label></div></div>
+      <div class="question"><h4>3. Si el sensor indica que el camino está libre, ¿qué decisión es adecuada?</h4><div class="options">
+       <label class="option"><input type="radio" name="m3" value="a"> Girar siempre, aunque no sea necesario.</label><label class="option"><input type="radio" name="m3" value="b"> Desconectar el sistema.</label><label class="option"><input type="radio" name="m3" value="c"> Avanzar según la ruta programada y continuar verificando el entorno.</label></div></div>
+      <div class="actions"><button class="primary" type="button" onclick="submitLevel('middle')">Enviar respuestas</button><button class="secondary" type="button" onclick="showView('homeView')">Volver al inicio</button></div>
+     </form><div id="middleResult"></div>
+    </div>
+   </section>
+
+   <section class="view" id="advancedView">
+    <div class="hero"><div class="eyebrow">Ruta 3 · Nivel avanzado</div><h2>Innovadores tecnológicos</h2><p>Analiza una necesidad real y selecciona una solución tecnológica viable.</p></div>
+    <div class="card">
+     <h3>Desafío: cuidar el agua en la comunidad</h3>
+     <div class="case">En el huerto escolar se desperdicia agua porque el riego se realiza a horas fijas, incluso cuando la tierra está húmeda. Tu equipo propone un sistema automatizado que ayude a utilizar el agua de manera responsable.</div>
+     <form id="advancedForm">
+      <div class="question"><h4>1. ¿Qué elemento permitiría conocer si la tierra está seca o húmeda?</h4><div class="options">
+       <label class="option"><input type="radio" name="a1" value="a"> Un sensor de humedad del suelo.</label><label class="option"><input type="radio" name="a1" value="b"> Un parlante.</label><label class="option"><input type="radio" name="a1" value="c"> Una luz decorativa.</label></div></div>
+      <div class="question"><h4>2. ¿Qué condición lógica puede activar el riego de forma eficiente?</h4><div class="options">
+       <label class="option"><input type="radio" name="a2" value="a"> Regar continuamente, sin medir la humedad.</label><label class="option"><input type="radio" name="a2" value="b"> Activar la bomba cuando la humedad esté por debajo del umbral definido.</label><label class="option"><input type="radio" name="a2" value="c"> Activar la bomba solo cuando haya mucho ruido.</label></div></div>
+      <div class="question"><h4>3. ¿Qué criterio es más importante al valorar tu propuesta?</h4><div class="options">
+       <label class="option"><input type="radio" name="a3" value="a"> Que tenga la mayor cantidad de luces.</label><label class="option"><input type="radio" name="a3" value="b"> Que sea compleja aunque no resuelva el problema.</label><label class="option"><input type="radio" name="a3" value="c"> Que responda a la necesidad, sea segura y use recursos de manera responsable.</label></div></div>
+      <div class="actions"><button class="primary" type="button" onclick="submitLevel('advanced')">Enviar respuestas</button><button class="secondary" type="button" onclick="showView('homeView')">Volver al inicio</button></div>
+     </form><div id="advancedResult"></div>
+    </div>
+   </section>
+
+   <section class="view" id="reportView">
+    <div class="card" id="reportCard">
+     <div class="report-head"><div><div class="eyebrow">Informe individual de aprendizaje</div><h2 class="section-title">Reporte de resultados</h2><p class="muted" id="reportStudent">Estudiante: pendiente de registro</p><p class="muted">Área de integración: robótica, pensamiento computacional y resolución de problemas · 10.º EGB</p></div><div class="score" id="reportAverage">—/10</div></div>
+     <h3>Resultados por ruta</h3>
+     <table><thead><tr><th>Nivel</th><th>Resultado</th><th>Estado</th></tr></thead><tbody id="reportRows"><tr><td colspan="3">Aún no hay evaluaciones registradas.</td></tr></tbody></table>
+     <h3>Competencias observadas</h3><div id="competencies"></div>
+     <h3>Retroalimentación formativa</h3><div id="reportFeedback" class="case">Completa las actividades para obtener recomendaciones vinculadas con los aprendizajes trabajados.</div>
+     <h3>Orientaciones para continuar</h3><ul id="recommendations"><li>Completa las rutas de aprendizaje para recibir orientaciones personalizadas.</li></ul>
+     <div class="actions no-print"><button class="primary" onclick="downloadReport()">Descargar reporte PDF</button><button class="secondary" onclick="showView('homeView')">Volver al inicio</button></div>
+     <p class="muted" style="font-size:.8rem">Para guardar el PDF, selecciona “Guardar como PDF” en el cuadro de impresión del navegador.</p>
+    </div>
+   </section>
+  </section>
+ </div>
+ <footer>RetoBot · Prototipo educativo demostrativo · Los resultados son formativos y no sustituyen la valoración docente.</footer>
+</main>
+<script>
+const keys={basic:['b1','b2','b3'],middle:['m1','m2','m3'],advanced:['a1','a2','a3']};
+const correct={basic:['a','b','a'],middle:['b','a','c'],advanced:['a','b','c']};
+const explanations={
+ basic:['El sensor de distancia detecta objetos y aporta información del entorno.','Un actuador transforma una señal de control en una acción física, como el movimiento.','La batería suministra la energía que necesitan los componentes eléctricos.'],
+ middle:['Detenerse y analizar el entorno reduce el riesgo de colisión.','Un algoritmo organiza instrucciones en una secuencia lógica.','El robot debe avanzar de acuerdo con la ruta y seguir percibiendo el entorno.'],
+ advanced:['El sensor de humedad mide el contenido de agua del suelo.','Una condición basada en un umbral permite regar solo cuando hace falta.','Una solución pertinente responde al problema, considera la seguridad y aprovecha responsablemente los recursos.']
+};
+const titles={basic:'Nivel básico · Exploradores',middle:'Nivel medio · Constructores',advanced:'Nivel avanzado · Innovadores'};
+let state={name:'',scores:{},answers:{}};
+function load(){try{const saved=JSON.parse(localStorage.getItem('retobot_state'));if(saved)state=saved;}catch(e){}}
+function save(){localStorage.setItem('retobot_state',JSON.stringify(state));}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='reportView')renderReport();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function unlocked(level){if(level==='basic')return true;if(level==='middle')return (state.scores.basic?.score||0)>=6;if(level==='advanced')return (state.scores.middle?.score||0)>=6;}
+function updateUI(){
+ document.getElementById('studentName').textContent=state.name||'Invitado';
+ let done=Object.keys(state.scores).length,points=Object.values(state.scores).reduce((s,x)=>s+x.points,0),vals=Object.values(state.scores).map(x=>x.score);
+ document.getElementById('completedCount').textContent=done+'/3';document.getElementById('pointsCount').textContent=points;document.getElementById('averageCount').textContent=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)+'/10':'—';
+ let pct=Math.round(done/3*100);document.getElementById('progressText').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';
+ ['basic','middle','advanced'].forEach((k,i)=>{let tag=document.getElementById(k+'Tag'),btn=document.getElementById(k+'Btn');if(i===0){tag.className='tag';tag.textContent=state.scores[k]?'Completado':'Disponible';return;}let open=unlocked(k),finished=!!state.scores[k];tag.className='tag '+(finished?'done':open?'':'lock');tag.textContent=finished?'Completado':open?'Disponible':'Bloqueado';btn.disabled=!open;});
+}
+function submitLevel(level){
+ if(!state.name){alert('Primero registra tus nombres y apellidos en la pantalla de inicio.');showView('homeView');return;}
+ if(state.scores[level] && state.scores[level].score>=6){alert('Esta ruta ya fue aprobada. Puedes revisar el resultado en tu reporte.');return;}
+ if(!unlocked(level)){alert('Completa la ruta anterior con al menos 6/10 para desbloquear este nivel.');return;}
+ let chosen=keys[level].map(k=>document.querySelector('input[name="'+k+'"]:checked')?.value);
+ if(chosen.some(x=>!x)){alert('Responde las tres preguntas antes de enviar.');return;}
+ let hits=chosen.filter((v,i)=>v===correct[level][i]).length,score=Number((hits/3*10).toFixed(1));
+ state.scores[level]={score,points:hits*10,hits,total:3,chosen};state.answers[level]=chosen;save();
+ const box=document.getElementById(level+'Result');box.innerHTML='<div class="feedback '+(score>=6?'good':'bad')+'"><strong>Resultado: '+score+'/10 · '+hits+' de 3 respuestas correctas.</strong><br>'+(score>=6?'¡Buen trabajo! Has alcanzado el criterio de avance.':'Necesitas reforzar algunos conceptos. Revisa la retroalimentación y vuelve a estudiar el caso.')+'</div>'+explanations[level].map((t,i)=>'<div class="feedback '+(chosen[i]===correct[level][i]?'good':'bad')+'"><b>Pregunta '+(i+1)+': '+(chosen[i]===correct[level][i]?'Correcto.':'Para mejorar. ')+'</b>'+t+'</div>').join('');
+ updateUI();renderReport();
+ if(score<6){box.innerHTML+='<p class="notice">En este prototipo cada ruta se califica una vez. Para repetirla, el docente puede reiniciar el progreso desde el panel lateral.</p>';}
+}
+function renderReport(){
+ document.getElementById('reportStudent').textContent='Estudiante: '+(state.name||'pendiente de registro');
+ let vals=Object.values(state.scores),avg=vals.length?(vals.reduce((s,x)=>s+x.score,0)/vals.length).toFixed(1):'—';
+ document.getElementById('reportAverage').textContent=avg+'/10';
+ let rows=['basic','middle','advanced'].filter(k=>state.scores[k]).map(k=>'<tr><td>'+titles[k]+'</td><td><b>'+state.scores[k].score+'/10</b></td><td>'+(state.scores[k].score>=6?'Criterio alcanzado':'Requiere refuerzo')+'</td></tr>').join('');
+ document.getElementById('reportRows').innerHTML=rows||'<tr><td colspan="3">Aún no hay evaluaciones registradas.</td></tr>';
+ const comp=[['Comprensión de componentes y sistemas robóticos',['basic']],['Pensamiento lógico y secuencial',['middle']],['Resolución de problemas y toma de decisiones',['middle','advanced']],['Diseño de soluciones tecnológicas responsables',['advanced']]];
+ document.getElementById('competencies').innerHTML=comp.map(([name,ks])=>{let scores=ks.filter(k=>state.scores[k]).map(k=>state.scores[k].score),v=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null;return '<div class="competency"><div class="progress-label"><span>'+name+'</span><b>'+(v===null?'Pendiente':v.toFixed(1)+'/10')+'</b></div><div class="bar"><span style="width:'+(v===null?0:v*10)+'%"></span></div></div>';}).join('');
+ let feedback=[];let rec=[];
+ if(!state.scores.basic){feedback.push('Aún no se dispone de evidencias sobre el reconocimiento de componentes robóticos.');rec.push('Inicia la ruta básica e identifica la función de sensores, actuadores y fuentes de energía.');}
+ else if(state.scores.basic.score>=6)feedback.push('Reconoces los componentes fundamentales de un sistema robótico y sus funciones.');else{feedback.push('Conviene reforzar la identificación y diferenciación entre sensores, actuadores y fuentes de energía.');rec.push('Repasa ejemplos cotidianos de sensores y actuadores antes de continuar.');}
+ if(state.scores.middle){if(state.scores.middle.score>=6)feedback.push('Aplicaste razonamiento secuencial para tomar decisiones ante obstáculos.');else{feedback.push('Necesitas practicar la organización de instrucciones y la toma de decisiones ante obstáculos.');rec.push('Representa recorridos mediante pasos ordenados y condiciones del tipo “si… entonces…”.');}}
+ if(state.scores.advanced){if(state.scores.advanced.score>=6)feedback.push('Relacionaste una necesidad del entorno con una solución tecnológica que considera el uso responsable de recursos.');else{feedback.push('Es importante profundizar en la selección de sensores y en la definición de condiciones para automatizar una solución.');rec.push('Analiza el problema, define qué variable medir y establece una condición para activar el sistema.');}}
+ if(vals.length===3&&Number(avg)>=8)feedback.push('Tu desempeño global evidencia un buen dominio de los aprendizajes evaluados. Puedes ampliar el reto diseñando un prototipo y justificando tus decisiones.');
+ if(!rec.length)rec.push('Amplía el desafío diseñando un prototipo, representando su algoritmo y explicando cómo comprobarías su funcionamiento.');
+ document.getElementById('reportFeedback').textContent=feedback.join(' ');
+ document.getElementById('recommendations').innerHTML=rec.map(x=>'<li>'+x+'</li>').join('');
+}
+function downloadReport(){renderReport();window.print();}
+function resetApp(){if(confirm('¿Deseas borrar el registro y todos los resultados guardados en este navegador?')){localStorage.removeItem('retobot_state');state={name:'',scores:{},answers:{}};document.getElementById('registration').style.display='block';document.getElementById('welcome').style.display='none';updateUI();showView('homeView');}}
+function registerStudent(){let n=document.getElementById('fullName').value.trim().replace(/\s+/g,' ');if(n.split(' ').length<2){alert('Escribe nombres y apellidos para continuar.');return;}state.name=n;save();document.getElementById('registration').style.display='none';document.getElementById('welcome').style.display='block';document.getElementById('welcomeName').textContent=n;updateUI();}
+load();
+</script>
+<!-- Registro superpuesto: se muestra cuando no existe un perfil -->
+<div id="registration" style="position:fixed;inset:0;background:#0f172acc;display:none;place-items:center;padding:18px;z-index:10">
+ <div class="card" style="width:min(480px,100%);padding:28px">
+  <div style="font-size:2.2rem">🤖</div><div class="eyebrow">Bienvenido a RetoBot</div><h2 style="margin:4px 0 8px">Crea tu perfil de aprendizaje</h2><p class="muted">Registra tus nombres y apellidos para guardar tu progreso y generar tu reporte individual.</p>
+  <label class="field" for="fullName">Nombres y apellidos</label><input id="fullName" type="text" placeholder="Ej. Ana María Pérez López" autocomplete="name">
+  <button class="primary" style="width:100%" onclick="registerStudent()">Comenzar mi aprendizaje</button>
+  <p class="muted" style="font-size:.78rem;margin-bottom:0">El prototipo almacena el nombre y los resultados únicamente en el navegador utilizado.</p>
+ </div>
+</div>
+<div id="welcome" style="position:fixed;inset:0;background:#0f172acc;display:none;place-items:center;padding:18px;z-index:9">
+ <div class="card" style="width:min(440px,100%);text-align:center;padding:28px"><div style="font-size:2.5rem">🎮</div><h2>¡Listo para comenzar!</h2><p>Bienvenido/a, <b id="welcomeName"></b>. Tu aventura tecnológica te espera.</p><button class="primary" onclick="document.getElementById('welcome').style.display='none'">Entrar al ecosistema</button></div>
+</div>
+<script>
+(function(){if(!state.name){document.getElementById('registration').style.display='grid';}else{document.getElementById('registration').style.display='none';}updateUI();renderReport();})();
+</script>
+</body>
+</html>
